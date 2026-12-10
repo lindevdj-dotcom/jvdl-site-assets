@@ -1,6 +1,6 @@
-/* jv.js v3.0.0 - built from i18n-injection.html */
+/* jv.js v3.0.1 - built from i18n-injection.html */
 (function () {
-  var VERSION = '3.0.0';
+  var VERSION = '3.0.1';
   // >>> EXHIBITION LINK: change this one constant when the 3D gallery is live (Cloudflare Pages) <<<
   var EXPO_URL = 'https://jvdl-tentoonstelling.lindevdj.workers.dev';
   var BANNER = 'https://static1.squarespace.com/static/6544cee3d80e4a7608fcc468/t/6b05f8bdd8fcec090b2bc559/1795553469741/home-header-3d.jpg';
@@ -270,7 +270,7 @@ if (first) { var p = document.createElement('p'); p.className = 'jv-flickr-p'; p
   }
   function fixes() {
 document.querySelectorAll('[aria-label]').forEach(function (e) { if (/^(galerie|gallery)$/i.test(e.getAttribute('aria-label') || '') && e.getAttribute('aria-label') !== t.gallery) e.setAttribute('aria-label', t.gallery); });
-if (page === 'contact') document.querySelectorAll('main img').forEach(function (i) { if (!i.getAttribute('alt') && /imgg-demo/.test(i.src)) i.setAttribute('alt', lang === 'en' ? 'Sample Instagram photo' : 'Voorbeeld van een Instagram-foto'); });
+document.querySelectorAll('main img').forEach(function (i) { if (!i.getAttribute('alt') && /imgg-demo/.test(i.src)) i.setAttribute('alt', page === 'contact' ? (lang === 'en' ? 'Sample Instagram photo' : 'Voorbeeld van een Instagram-foto') : (lang === 'en' ? 'Sample photo from the Instagram feed' : 'Voorbeeldfoto uit de Instagram-feed')); });
     var open = /^(menu openen|open menu)$/i, close = /^(menu sluiten|close menu)$/i;
     document.querySelectorAll('.js-header-burger-open-title').forEach(function (e) { if (e.textContent.trim() !== t.open) e.textContent = t.open; });
     document.querySelectorAll('.js-header-burger-close-title').forEach(function (e) { if (e.textContent.trim() !== t.close) e.textContent = t.close; });
